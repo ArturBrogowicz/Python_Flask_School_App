@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Nauczyciele{% endblock %}
+{% block content %}
+<h1>Nauczyciele</h1>
+<table>
+  <tr><th>ID</th><th>Imię</th><th>Nazwisko</th><th>Email</th><th>Przedmioty</th></tr>
+  {% for t in teachers %}
+  <tr>
+    <td>{{ t.id_nauczyciela }}</td>
+    <td>{{ t.imie }}</td>
+    <td>{{ t.nazwisko }}</td>
+    <td>{{ t.email }}</td>
+    <td>{{ t.subjects | map(attribute='nazwa_przedmiotu') | join(', ') }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{{ url_for('index') }}">Powrót do strony głównej</a>
+{% endblock %}

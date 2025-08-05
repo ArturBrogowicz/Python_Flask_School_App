@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Przedmioty{% endblock %}
+{% block content %}
+<h1>Przedmioty</h1>
+<table>
+  <tr><th>ID</th><th>Nazwa przedmiotu</th></tr>
+  {% for s in subjects %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.nazwa_przedmiotu }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{{ url_for('index') }}">Powrót do strony głównej</a>
+{% endblock %}

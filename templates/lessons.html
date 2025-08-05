@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Lekcje{% endblock %}
+{% block content %}
+<h1>Lekcje</h1>
+<table>
+  <tr><th>ID</th><th>Nauczyciel</th><th>Student</th><th>Przedmiot</th><th>Data</th></tr>
+  {% for lek in lessons %}
+  <tr>
+    <td>{{ lek.id_lekcji }}</td>
+    <td>{{ lek.teacher.imie }} {{ lek.teacher.nazwisko }}</td>
+    <td>{{ lek.student.imie }} {{ lek.student.nazwisko }}</td>
+    <td>{{ lek.subject.nazwa_przedmiotu }}</td>
+    <td>{{ lek.data_lekcji }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{{ url_for('index') }}">Powrót do strony głównej</a>
+{% endblock %}

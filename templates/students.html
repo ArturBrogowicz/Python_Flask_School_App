@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Studenci{% endblock %}
+{% block content %}
+<h1>Studenci</h1>
+<table>
+  <tr><th>ID</th><th>Imię</th><th>Nazwisko</th><th>Email</th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id_studenta }}</td>
+    <td>{{ s.imie }}</td>
+    <td>{{ s.nazwisko }}</td>
+    <td>{{ s.email }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{{ url_for('index') }}">Powrót do strony głównej</a>
+{% endblock %}

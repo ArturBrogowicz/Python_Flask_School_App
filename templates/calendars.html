@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Kalendarze nauczycieli{% endblock %}
+{% block content %}
+<h1>Kalendarze nauczycieli</h1>
+<table>
+  <tr><th>ID</th><th>Nauczyciel</th><th>Dostępny od</th><th>Dostępny do</th></tr>
+  {% for cal in calendars %}
+  <tr>
+    <td>{{ cal.id }}</td>
+    <td>{{ cal.teacher.imie }} {{ cal.teacher.nazwisko }}</td>
+    <td>{{ cal.dostepny_od }}</td>
+    <td>{{ cal.dostepny_do }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<a href="{{ url_for('index') }}">Powrót do strony głównej</a>
+{% endblock %}

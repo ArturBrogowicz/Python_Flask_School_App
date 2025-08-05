@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Strona Główna{% endblock %}
+
+{% block content %}
+<h2>Wyniki funkcji analitycznych:</h2>
+<ul>
+    <li>F1. Liczba studentów mających lekcje w dni powszednie: {{ f1 }}</li>
+    <li>F2. Liczba nauczycieli mających lekcje w weekend: {{ f2 }}</li>
+    <li>F3. Student z największą liczbą lekcji: {{ f3 }}</li>
+    <li>F4. Najpopularniejszy przedmiot: {{ f4 }}</li>
+    <li>F5. Liczba lekcji z matematyki: {{ f5 }}</li>
+    <li>F6. Liczba lekcji w środy: {{ f6 }}</li>
+    <li>F7. Lista lekcji dla nauczyciela (ID: {{ teacher_id }}) w dniu {{ lesson_day }}:<br>{{ f7|safe }}</li>
+</ul>
+
+<h3>Menu:</h3>
+<ul>
+    <li><a href="{{ url_for('show_teachers') }}">Nauczyciele</a></li>
+    <li><a href="{{ url_for('show_students') }}">Studenci</a></li>
+    <li><a href="{{ url_for('show_lessons') }}">Lekcje</a></li>
+    <li><a href="{{ url_for('show_calendars') }}">Kalendarze nauczycieli</a></li>
+    <li><a href="{{ url_for('show_subjects') }}">Przedmioty</a></li>
+</ul>
+{% endblock %}
